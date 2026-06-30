@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/api/iptv-proxy"
+  to = "/.netlify/functions/iptv-proxy"
+  status = 200

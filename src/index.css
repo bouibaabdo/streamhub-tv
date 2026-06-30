@@ -1,14 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
-
+@import "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
   }
 
   html {
@@ -17,27 +16,24 @@
   }
 
   body {
-    font-family: "Inter", system-ui, sans-serif;
-    transition: background-color 0.3s, color 0.3s;
     touch-action: manipulation;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
+    font-family: Inter, system-ui, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
   }
 
-  /* Dark mode (default) */
   html.dark body {
-    background: #0f0f1a;
     color: #e2e8f0;
+    background: #0f0f1a;
   }
 
-  /* Light mode */
   html.light body {
-    background: #f1f5f9;
     color: #1e293b;
+    background: #f1f5f9;
   }
 
-  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
@@ -45,10 +41,12 @@
   html.dark ::-webkit-scrollbar-track {
     background: #1a1b2e;
   }
+
   html.dark ::-webkit-scrollbar-thumb {
     background: #3a3b4d;
     border-radius: 3px;
   }
+
   html.dark ::-webkit-scrollbar-thumb:hover {
     background: #6c5ce7;
   }
@@ -56,10 +54,12 @@
   html.light ::-webkit-scrollbar-track {
     background: #e2e8f0;
   }
+
   html.light ::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 3px;
   }
+
   html.light ::-webkit-scrollbar-thumb:hover {
     background: #6c5ce7;
   }
@@ -67,48 +67,68 @@
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-2.5 bg-gradient-to-r from-accent to-accent-dark
-           text-white font-semibold rounded-xl
-           hover:from-accent-light hover:to-accent
-           transition-all duration-300 shadow-lg shadow-accent/25
-           active:scale-95;
+    padding: 0.625rem 1.5rem;
+    background: linear-gradient(to right, #6c5ce7, #5849c9);
+    color: white;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 15px -3px rgba(108, 92, 231, 0.25);
   }
 
-  /* Dark mode card */
+  .btn-primary:hover {
+    background: linear-gradient(to right, #8b7cf6, #6c5ce7);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
   html.dark .card {
-    @apply bg-dark-300/50 backdrop-blur-sm rounded-2xl border border-dark-400/50 shadow-xl;
+    background: rgba(17, 24, 39, 0.5);
+    backdrop-filter: blur(4px);
+    border-radius: 1rem;
+    border: 1px solid rgba(55, 65, 81, 0.5);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
   }
 
-  /* Light mode card */
   html.light .card {
-    @apply bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200 shadow-xl;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
   }
 
-  /* Dark mode glass */
   html.dark .glass {
-    @apply bg-dark-200/40 backdrop-blur-xl border border-white/5;
+    background: rgba(31, 41, 55, 0.4);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  /* Light mode glass */
   html.light .glass {
-    @apply bg-white/70 backdrop-blur-xl border border-slate-200;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid #e2e8f0;
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-accent-light to-sport-green bg-clip-text text-transparent;
+    background: linear-gradient(to right, #8b7cf6, #22c55e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
-/* Scrollbar hide utility */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-/* Safe area insets for notched devices */
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -117,17 +137,15 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Mobile drawer backdrop */
 .drawer-backdrop {
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
 }
 
-/* Smooth scroll snap for horizontal tab bars */
 .scroll-snap-x {
   scroll-snap-type: x mandatory;
 }
+
 .scroll-snap-x > * {
   scroll-snap-align: start;
 }
